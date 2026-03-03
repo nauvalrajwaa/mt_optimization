@@ -1,0 +1,215 @@
+======================================================================
+MT-Opt: Mitochondrial Genome Graph Resolution Report
+======================================================================
+
+INPUT STATISTICS
+----------------------------------------
+  Total segments:      496
+  Total links:         380
+  Total length:        1,425,545 bp
+
+DEPTH ANALYSIS
+----------------------------------------
+  count             : 496
+  median            : 3.00
+  mean              : 25.88
+  stdev             : 81.17
+  min               : 1.00
+  max               : 656.30
+  q25               : 2.00
+  q75               : 5.50
+
+  Noise segments:      14
+  Median depth:        3.0
+
+COPY NUMBER DISTRIBUTION
+----------------------------------------
+  CN=1: 357 segments
+  CN=2: 41 segments
+  CN=3: 17 segments
+  CN=4: 9 segments
+  CN=5: 8 segments
+  CN=6: 4 segments
+  CN=7: 3 segments
+  CN=8: 3 segments
+  CN=11: 1 segments
+  CN=13: 2 segments
+  CN=18: 2 segments
+  CN=19: 2 segments
+  CN=20: 2 segments
+  CN=23: 1 segments
+  CN=24: 1 segments
+  CN=30: 1 segments
+  CN=31: 2 segments
+  CN=32: 2 segments
+  CN=35: 1 segments
+  CN=37: 2 segments
+  CN=38: 2 segments
+  CN=41: 2 segments
+  CN=43: 1 segments
+  CN=47: 1 segments
+  CN=48: 1 segments
+  CN=54: 1 segments
+  CN=56: 2 segments
+  CN=59: 1 segments
+  CN=65: 2 segments
+  CN=68: 2 segments
+  CN=72: 2 segments
+  CN=79: 1 segments
+  CN=83: 1 segments
+  CN=87: 1 segments
+  CN=92: 1 segments
+  CN=97: 1 segments
+  CN=98: 1 segments
+  CN=103: 2 segments
+  CN=111: 1 segments
+  CN=127: 1 segments
+  CN=138: 1 segments
+  CN=142: 1 segments
+  CN=157: 1 segments
+  CN=162: 1 segments
+  CN=170: 1 segments
+  CN=171: 1 segments
+  CN=196: 1 segments
+  CN=219: 1 segments
+
+CHROMOSOME ASSIGNMENTS
+----------------------------------------
+=== Chromosome Assignment Summary ===
+  chr1: 465 segments, 1,318,969 bp, 89 shared
+  chr2: 115 segments, 385,240 bp, 85 shared
+  chr3: 36 segments, 77,797 bp, 36 shared
+
+  Total shared contigs: 89
+  Unassigned: 1
+
+  Assignment methods:
+    bfs: 6
+    blast: 412
+    blast+depth: 23
+    depth+graph: 26
+    graph: 28
+
+OVERLAP & JUNCTION DETECTION
+----------------------------------------
+  Total alignments:    2041
+  Aligned segments:    435
+  Junctions detected:  73
+
+RESOLVED PATHS
+----------------------------------------
+  chr1 (chromosome):
+    Status:    LINEAR
+    Segments:  432
+    Length:    1,311,441 bp
+    Path:      2439(-) -> 1910(-) -> 1527(+) -> 1064(-) -> 50(-) -> 2167(+) -> 499(+) -> 2030(-) -> 164(+) -> 27(-) -> 2268(+) -> 2519(+) -> 2332(+) -> 2522(-) -> 2267(+) -> 1917(-) -> 1888(-) -> 2376(-) -> 2025(+) -> 2557(+) ... (412 more)
+
+  chr2 (chromosome):
+    Status:    LINEAR
+    Segments:  111
+    Length:    385,024 bp
+    Path:      2149(-) -> 1503(+) -> 2235(+) -> 348(-) -> 1982(+) -> 203(+) -> 1266(+) -> 207(-) -> 1551(-) -> 502(-) -> 1970(+) -> 2403(+) -> 156(+) -> 217(+) -> 1419(+) -> 559(+) -> 369(+) -> 2386(+) -> 1082(-) -> 2150(+) ... (91 more)
+
+  chr3 (chromosome):
+    Status:    LINEAR
+    Segments:  32
+    Length:    77,581 bp
+    Path:      340(-) -> 1995(-) -> 1886(-) -> 2602(+) -> 369(+) -> 2386(+) -> 1082(-) -> 284(-) -> 2612(+) -> 2572(+) -> 2507(+) -> 2503(+) -> 2460(+) -> 2403(+) -> 239(+) -> 2358(+) -> 2300(+) -> 2263(-) -> 2254(+) -> 2237(+) ... (12 more)
+
+SHARED CONTIGS (Recombination Regions)
+----------------------------------------
+  1028: 3,658 bp, depth=2.0, chromosomes=[chr1, chr2]
+  1082: 3,526 bp, depth=123.3, chromosomes=[chr1, chr2, chr3]
+  1092: 3,498 bp, depth=2.0, chromosomes=[chr1, chr2]
+  1141: 3,366 bp, depth=2.0, chromosomes=[chr1, chr2]
+  115: 10,671 bp, depth=2.0, chromosomes=[chr1, chr2]
+  1175: 3,285 bp, depth=2.0, chromosomes=[chr1, chr2]
+  1225: 3,163 bp, depth=3.0, chromosomes=[chr1, chr2, chr3]
+  1229: 3,151 bp, depth=2.0, chromosomes=[chr1, chr2]
+  1264: 3,088 bp, depth=4.2, chromosomes=[chr1, chr2, chr3]
+  1266: 3,079 bp, depth=3.0, chromosomes=[chr1, chr2]
+  1397: 2,862 bp, depth=1.0, chromosomes=[chr1, chr2]
+  1419: 2,826 bp, depth=2.0, chromosomes=[chr1, chr2]
+  1421: 2,818 bp, depth=2.0, chromosomes=[chr1, chr2]
+  1503: 2,653 bp, depth=3.3, chromosomes=[chr1, chr2, chr3]
+  1519: 2,628 bp, depth=202.7, chromosomes=[chr1, chr2, chr3]
+  1522: 2,626 bp, depth=2.0, chromosomes=[chr1, chr2]
+  1551: 2,589 bp, depth=6.4, chromosomes=[chr1, chr2]
+  156: 9,529 bp, depth=3.1, chromosomes=[chr1, chr2, chr3]
+  1581: 2,542 bp, depth=3.0, chromosomes=[chr1, chr2, chr3]
+  163: 9,264 bp, depth=2.0, chromosomes=[chr1, chr2]
+  1702: 2,287 bp, depth=3.0, chromosomes=[chr1, chr2]
+  172: 9,014 bp, depth=4.5, chromosomes=[chr1, chr2]
+  1788: 2,142 bp, depth=5.0, chromosomes=[chr1, chr2]
+  1789: 2,139 bp, depth=1.0, chromosomes=[chr1, chr2]
+  1886: 1,955 bp, depth=3.0, chromosomes=[chr1, chr2, chr3]
+  193: 8,475 bp, depth=5.0, chromosomes=[chr1, chr2]
+  1970: 1,711 bp, depth=40.3, chromosomes=[chr1, chr2, chr3]
+  1977: 1,669 bp, depth=53.6, chromosomes=[chr1, chr2, chr3]
+  1993: 1,600 bp, depth=3.0, chromosomes=[chr1, chr2]
+  1995: 1,600 bp, depth=3.0, chromosomes=[chr1, chr3]
+  2011: 1,563 bp, depth=114.8, chromosomes=[chr1, chr2]
+  203: 8,210 bp, depth=2.1, chromosomes=[chr1, chr2, chr3]
+  2049: 1,454 bp, depth=5.5, chromosomes=[chr1, chr2]
+  207: 8,113 bp, depth=3.0, chromosomes=[chr1, chr2]
+  2113: 1,250 bp, depth=238.3, chromosomes=[chr1, chr2, chr3]
+  2149: 1,103 bp, depth=2.3, chromosomes=[chr1, chr2]
+  217: 8,000 bp, depth=68.6, chromosomes=[chr1, chr2]
+  2226: 826 bp, depth=141.5, chromosomes=[chr1, chr2, chr3]
+  2233: 799 bp, depth=248.0, chromosomes=[chr1, chr2]
+  2235: 796 bp, depth=307.7, chromosomes=[chr1, chr2, chr3]
+  2237: 794 bp, depth=168.4, chromosomes=[chr1, chr2, chr3]
+  2254: 708 bp, depth=425.9, chromosomes=[chr1, chr2, chr3]
+  2263: 670 bp, depth=7.2, chromosomes=[chr1, chr2, chr3]
+  2285: 642 bp, depth=6.5, chromosomes=[chr1, chr2]
+  2300: 598 bp, depth=52.6, chromosomes=[chr1, chr2, chr3]
+  2358: 452 bp, depth=7.9, chromosomes=[chr1, chr2, chr3]
+  2369: 428 bp, depth=7.0, chromosomes=[chr1, chr2]
+  2386: 396 bp, depth=7.0, chromosomes=[chr1, chr2, chr3]
+  239: 7,693 bp, depth=3.2, chromosomes=[chr1, chr2, chr3]
+  2403: 358 bp, depth=111.2, chromosomes=[chr1, chr2, chr3]
+  2458: 280 bp, depth=6.0, chromosomes=[chr1, chr2]
+  2460: 278 bp, depth=308.6, chromosomes=[chr1, chr2, chr3]
+  2503: 228 bp, depth=275.4, chromosomes=[chr1, chr2, chr3]
+  2507: 215 bp, depth=14.4, chromosomes=[chr1, chr2, chr3]
+  2526: 197 bp, depth=484.7, chromosomes=[chr1]
+  2534: 186 bp, depth=169.5, chromosomes=[chr1]
+  2536: 183 bp, depth=5.1, chromosomes=[chr1, chr2, chr3]
+  2572: 133 bp, depth=7.0, chromosomes=[chr1, chr2, chr3]
+  2583: 120 bp, depth=161.0, chromosomes=[chr1]
+  2602: 86 bp, depth=11.4, chromosomes=[chr1, chr2, chr3]
+  2612: 55 bp, depth=5.0, chromosomes=[chr1, chr2, chr3]
+  2635: 35 bp, depth=6.9, chromosomes=[chr1, chr2]
+  2649: 25 bp, depth=588.1, chromosomes=[chr1, chr2, chr3]
+  2663: 7 bp, depth=413.3, chromosomes=[chr1, chr2, chr3]
+  2669: 1 bp, depth=176.0, chromosomes=[chr1, chr2, chr3]
+  284: 7,058 bp, depth=1.5, chromosomes=[chr1, chr2, chr3]
+  337: 6,516 bp, depth=1.0, chromosomes=[chr1, chr2]
+  340: 6,489 bp, depth=22.2, chromosomes=[chr1, chr2, chr3]
+  347: 6,400 bp, depth=1.0, chromosomes=[chr1, chr2]
+  348: 6,400 bp, depth=1.0, chromosomes=[chr1, chr2]
+  349: 6,400 bp, depth=1.0, chromosomes=[chr1, chr2]
+  369: 6,224 bp, depth=32.0, chromosomes=[chr1, chr2, chr3]
+  433: 5,823 bp, depth=1.1, chromosomes=[chr1, chr2]
+  443: 5,726 bp, depth=2.1, chromosomes=[chr1, chr2]
+  478: 5,528 bp, depth=2.0, chromosomes=[chr1, chr2]
+  502: 5,442 bp, depth=59.6, chromosomes=[chr1, chr2]
+  559: 5,187 bp, depth=3.0, chromosomes=[chr1, chr2]
+  699: 4,615 bp, depth=3.0, chromosomes=[chr1, chr2]
+  713: 4,576 bp, depth=92.4, chromosomes=[chr1, chr2]
+  745: 4,451 bp, depth=2.1, chromosomes=[chr1, chr2]
+  75: 12,408 bp, depth=1.4, chromosomes=[chr1, chr2]
+  887: 3,988 bp, depth=2.0, chromosomes=[chr1, chr2]
+  907: 3,939 bp, depth=3.0, chromosomes=[chr1, chr2]
+  91: 5,599 bp, depth=3.0, chromosomes=[chr1, chr2]
+  911: 3,924 bp, depth=1.0, chromosomes=[chr1, chr2]
+  92: 801 bp, depth=2.0, chromosomes=[chr1, chr2]
+  93: 801 bp, depth=1.0, chromosomes=[chr1, chr2]
+  938: 3,868 bp, depth=129.2, chromosomes=[chr1, chr2]
+  955: 3,822 bp, depth=1.0, chromosomes=[chr1, chr2]
+
+PERFORMANCE
+----------------------------------------
+  Total time:          37.5 seconds
+
+======================================================================

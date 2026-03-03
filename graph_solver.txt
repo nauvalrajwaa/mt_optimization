@@ -1,0 +1,24 @@
+[context]
+
+- PMAT_mt_raw.gfa is a results from PMAT assembler tools, the reads input for PMAT assembler is filtered reads with high identity o confidential to organelle targets (mitochondria)
+- samples is Cucumis melo, long reads, ONT
+- reference mitochondria Cucumis melo is consist of 3 chromosome (in reference)
+- PMAT results graph still messy
+- Cucumis melo metochondria chromosome is very complex with repeat and bridge
+
+[task]
+
+- build some new algorithm about Graph Resolution Algorithm
+- consider depth, coverage based
+- consider that some contig can identic in more one chromosome because recombination complex mechanism molecular
+- consider overlap junction even 200bp (sensitive)
+
+[input supply]
+- c1,c2,c3 fasta is reference
+- sequence.gb is gbk from 6 reference from 2 cultivar
+- if you want see PMAT code i am also provide at PMAT folder
+
+[comment]
+- you can use any language possible to do this (i am prefering python)
+- please write code with standard write code management
+- you can do testing phase

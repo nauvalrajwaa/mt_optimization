@@ -1,0 +1,142 @@
+2026-03-01 16:50:10,498 [INFO] __main__: ============================================================
+2026-03-01 16:50:10,498 [INFO] __main__: MT-Opt: Mitochondrial Genome Graph Resolution
+2026-03-01 16:50:10,498 [INFO] __main__: ============================================================
+2026-03-01 16:50:10,498 [INFO] __main__: Input GFA: PMAT_mt_raw.gfa
+2026-03-01 16:50:10,498 [INFO] __main__: References: ['c1.fasta', 'c2.fasta', 'c3.fasta']
+2026-03-01 16:50:10,498 [INFO] __main__: Chromosomes: ['chr1', 'chr2', 'chr3']
+2026-03-01 16:50:10,498 [INFO] __main__: 
+>>> PHASE 1: Parsing GFA assembly graph
+2026-03-01 16:50:10,504 [INFO] graph_solver.gfa_parser: Parsed GFA: 496 segments, 380 links, total length 1,425,545 bp
+2026-03-01 16:50:10,504 [INFO] __main__: 
+>>> PHASE 2: Reference alignment & overlap detection
+2026-03-01 16:50:10,511 [INFO] graph_solver.overlap_detection: Aligning segments to chr1 (c1.fasta)
+2026-03-01 16:50:31,476 [INFO] graph_solver.overlap_detection: Aligning segments to chr2 (c2.fasta)
+2026-03-01 16:50:35,754 [INFO] graph_solver.overlap_detection: Aligning segments to chr3 (c3.fasta)
+2026-03-01 16:50:38,396 [INFO] graph_solver.overlap_detection: Aligned 435 segments with 2041 total hits
+2026-03-01 16:50:47,946 [INFO] graph_solver.overlap_detection: Detected 1 overlap junctions
+2026-03-01 16:50:47,947 [INFO] graph_solver.overlap_detection: Detected 72 recombination junctions
+2026-03-01 16:50:47,947 [INFO] __main__:   435 segments confirmed by BLAST alignment
+2026-03-01 16:50:47,947 [INFO] __main__: 
+>>> PHASE 3: Depth & coverage analysis
+2026-03-01 16:50:47,947 [INFO] graph_solver.depth_analysis: Median depth: 3.0
+2026-03-01 16:50:47,947 [DEBUG] graph_solver.depth_analysis: Segment 75: depth ratio 0.47 is ambiguous (nearest int=0)
+2026-03-01 16:50:47,947 [DEBUG] graph_solver.depth_analysis: Segment 170: depth ratio 1.47 is ambiguous (nearest int=1)
+2026-03-01 16:50:47,947 [DEBUG] graph_solver.depth_analysis: Segment 250: depth ratio 5.47 is ambiguous (nearest int=5)
+2026-03-01 16:50:47,947 [DEBUG] graph_solver.depth_analysis: Segment 284: depth ratio 0.50 is ambiguous (nearest int=0)
+2026-03-01 16:50:47,947 [DEBUG] graph_solver.depth_analysis: Segment 364: depth ratio 0.53 is ambiguous (nearest int=1)
+2026-03-01 16:50:47,947 [DEBUG] graph_solver.depth_analysis: Segment 499: depth ratio 4.43 is ambiguous (nearest int=4)
+2026-03-01 16:50:47,947 [DEBUG] graph_solver.depth_analysis: Segment 573: depth ratio 0.53 is ambiguous (nearest int=1)
+2026-03-01 16:50:47,947 [DEBUG] graph_solver.depth_analysis: Segment 799: depth ratio 1.40 is ambiguous (nearest int=1)
+2026-03-01 16:50:47,947 [DEBUG] graph_solver.depth_analysis: Segment 1064: depth ratio 1.57 is ambiguous (nearest int=2)
+2026-03-01 16:50:47,947 [DEBUG] graph_solver.depth_analysis: Segment 1090: depth ratio 7.53 is ambiguous (nearest int=8)
+2026-03-01 16:50:47,947 [DEBUG] graph_solver.depth_analysis: Segment 1264: depth ratio 1.40 is ambiguous (nearest int=1)
+2026-03-01 16:50:47,947 [DEBUG] graph_solver.depth_analysis: Segment 1275: depth ratio 0.43 is ambiguous (nearest int=0)
+2026-03-01 16:50:47,947 [DEBUG] graph_solver.depth_analysis: Segment 1519: depth ratio 67.57 is ambiguous (nearest int=68)
+2026-03-01 16:50:47,947 [DEBUG] graph_solver.depth_analysis: Segment 1677: depth ratio 1.43 is ambiguous (nearest int=1)
+2026-03-01 16:50:47,948 [DEBUG] graph_solver.depth_analysis: Segment 1760: depth ratio 0.43 is ambiguous (nearest int=0)
+2026-03-01 16:50:47,948 [DEBUG] graph_solver.depth_analysis: Segment 1852: depth ratio 0.43 is ambiguous (nearest int=0)
+2026-03-01 16:50:47,948 [DEBUG] graph_solver.depth_analysis: Segment 1908: depth ratio 0.47 is ambiguous (nearest int=0)
+2026-03-01 16:50:47,948 [DEBUG] graph_solver.depth_analysis: Segment 1970: depth ratio 13.43 is ambiguous (nearest int=13)
+2026-03-01 16:50:47,948 [DEBUG] graph_solver.depth_analysis: Segment 2025: depth ratio 110.53 is ambiguous (nearest int=111)
+2026-03-01 16:50:47,948 [DEBUG] graph_solver.depth_analysis: Segment 2030: depth ratio 72.40 is ambiguous (nearest int=72)
+2026-03-01 16:50:47,948 [DEBUG] graph_solver.depth_analysis: Segment 2038: depth ratio 156.60 is ambiguous (nearest int=157)
+2026-03-01 16:50:47,948 [DEBUG] graph_solver.depth_analysis: Segment 2113: depth ratio 79.43 is ambiguous (nearest int=79)
+2026-03-01 16:50:47,948 [DEBUG] graph_solver.depth_analysis: Segment 2151: depth ratio 0.50 is ambiguous (nearest int=0)
+2026-03-01 16:50:47,948 [DEBUG] graph_solver.depth_analysis: Segment 2175: depth ratio 0.43 is ambiguous (nearest int=0)
+2026-03-01 16:50:47,948 [DEBUG] graph_solver.depth_analysis: Segment 2208: depth ratio 0.47 is ambiguous (nearest int=0)
+2026-03-01 16:50:47,948 [DEBUG] graph_solver.depth_analysis: Segment 2235: depth ratio 102.57 is ambiguous (nearest int=103)
+2026-03-01 16:50:47,948 [DEBUG] graph_solver.depth_analysis: Segment 2250: depth ratio 0.47 is ambiguous (nearest int=0)
+2026-03-01 16:50:47,948 [DEBUG] graph_solver.depth_analysis: Segment 2300: depth ratio 17.53 is ambiguous (nearest int=18)
+2026-03-01 16:50:47,948 [DEBUG] graph_solver.depth_analysis: Segment 2325: depth ratio 8.47 is ambiguous (nearest int=8)
+2026-03-01 16:50:47,948 [DEBUG] graph_solver.depth_analysis: Segment 2339: depth ratio 0.47 is ambiguous (nearest int=0)
+2026-03-01 16:50:47,948 [DEBUG] graph_solver.depth_analysis: Segment 2357: depth ratio 19.40 is ambiguous (nearest int=19)
+2026-03-01 16:50:47,948 [DEBUG] graph_solver.depth_analysis: Segment 2419: depth ratio 1.57 is ambiguous (nearest int=2)
+2026-03-01 16:50:47,948 [DEBUG] graph_solver.depth_analysis: Segment 2450: depth ratio 2.50 is ambiguous (nearest int=2)
+2026-03-01 16:50:47,948 [DEBUG] graph_solver.depth_analysis: Segment 2468: depth ratio 171.40 is ambiguous (nearest int=171)
+2026-03-01 16:50:47,948 [DEBUG] graph_solver.depth_analysis: Segment 2510: depth ratio 6.50 is ambiguous (nearest int=6)
+2026-03-01 16:50:47,948 [DEBUG] graph_solver.depth_analysis: Segment 2526: depth ratio 161.57 is ambiguous (nearest int=162)
+2026-03-01 16:50:47,949 [DEBUG] graph_solver.depth_analysis: Segment 2534: depth ratio 56.50 is ambiguous (nearest int=56)
+2026-03-01 16:50:47,949 [DEBUG] graph_solver.depth_analysis: Segment 172: depth ratio 1.50 is ambiguous (nearest int=2)
+2026-03-01 16:50:47,949 [INFO] graph_solver.depth_analysis: Copy number distribution: CN=1: 357, CN=2: 41, CN=3: 17, CN=4: 9, CN=5: 8, CN=6: 4, CN=7: 3, CN=8: 3, CN=11: 1, CN=13: 2, CN=18: 2, CN=19: 2, CN=20: 2, CN=23: 1, CN=24: 1, CN=30: 1, CN=31: 2, CN=32: 2, CN=35: 1, CN=37: 2, CN=38: 2, CN=41: 2, CN=43: 1, CN=47: 1, CN=48: 1, CN=54: 1, CN=56: 2, CN=59: 1, CN=65: 2, CN=68: 2, CN=72: 2, CN=79: 1, CN=83: 1, CN=87: 1, CN=92: 1, CN=97: 1, CN=98: 1, CN=103: 2, CN=111: 1, CN=127: 1, CN=138: 1, CN=142: 1, CN=157: 1, CN=162: 1, CN=170: 1, CN=171: 1, CN=196: 1, CN=219: 1
+2026-03-01 16:50:47,949 [DEBUG] graph_solver.depth_analysis: Noise (depth): 2526 ratio=161.57
+2026-03-01 16:50:47,949 [DEBUG] graph_solver.depth_analysis: Noise (depth): 2534 ratio=56.50
+2026-03-01 16:50:47,949 [DEBUG] graph_solver.depth_analysis: Noise (short dead-end): 2536 len=183
+2026-03-01 16:50:47,949 [DEBUG] graph_solver.depth_analysis: Noise (short dead-end): 2542 len=175
+2026-03-01 16:50:47,949 [DEBUG] graph_solver.depth_analysis: Noise (short dead-end): 2553 len=162
+2026-03-01 16:50:47,949 [DEBUG] graph_solver.depth_analysis: Noise (short dead-end): 2560 len=154
+2026-03-01 16:50:47,949 [DEBUG] graph_solver.depth_analysis: Noise (short dead-end): 2568 len=138
+2026-03-01 16:50:47,949 [DEBUG] graph_solver.depth_analysis: Noise (short dead-end): 2570 len=134
+2026-03-01 16:50:47,949 [DEBUG] graph_solver.depth_analysis: Noise (depth): 2583 ratio=53.67
+2026-03-01 16:50:47,949 [DEBUG] graph_solver.depth_analysis: Noise (short dead-end): 2586 len=116
+2026-03-01 16:50:47,949 [DEBUG] graph_solver.depth_analysis: Noise (short dead-end): 2587 len=115
+2026-03-01 16:50:47,949 [DEBUG] graph_solver.depth_analysis: Noise (depth): 2649 ratio=196.03
+2026-03-01 16:50:47,949 [DEBUG] graph_solver.depth_analysis: Noise (depth): 2663 ratio=137.77
+2026-03-01 16:50:47,949 [DEBUG] graph_solver.depth_analysis: Noise (depth): 2669 ratio=58.67
+2026-03-01 16:50:47,949 [INFO] graph_solver.depth_analysis: Identified 14 noise segments out of 496 (435 protected by BLAST)
+2026-03-01 16:50:47,950 [INFO] __main__:   Depth stats: {'count': 496, 'median': 3.0, 'mean': 25.87641129032258, 'stdev': 81.16943388988392, 'min': 1.0, 'max': 656.3, 'q25': 2.0, 'q75': 5.5}
+2026-03-01 16:50:47,950 [INFO] __main__: 
+>>> PHASE 4: Chromosome assignment
+2026-03-01 16:50:47,950 [INFO] graph_solver.chromosome_assignment: Phase 1 (BLAST): Assigned 435 segments
+2026-03-01 16:50:47,951 [INFO] graph_solver.depth_analysis: Identified 132 potentially shared contigs (copy number > 1)
+2026-03-01 16:50:47,951 [INFO] graph_solver.chromosome_assignment: Phase 2 (Shared): Identified 49 shared contigs
+2026-03-01 16:50:47,951 [INFO] graph_solver.chromosome_assignment: Phase 3 (Graph): Propagated 28 assignments in 2 iterations
+2026-03-01 16:50:47,951 [INFO] graph_solver.chromosome_assignment: Phase 4 (Remaining): Assigned 6 segments
+2026-03-01 16:50:47,951 [INFO] graph_solver.chromosome_assignment: Assigned 495/496 segments to chromosomes
+2026-03-01 16:50:47,952 [INFO] __main__: === Chromosome Assignment Summary ===
+  chr1: 465 segments, 1,318,969 bp, 89 shared
+  chr2: 115 segments, 385,240 bp, 85 shared
+  chr3: 36 segments, 77,797 bp, 36 shared
+
+  Total shared contigs: 89
+  Unassigned: 1
+
+  Assignment methods:
+    bfs: 6
+    blast: 412
+    blast+depth: 23
+    depth+graph: 26
+    graph: 28
+2026-03-01 16:50:47,952 [INFO] __main__: 
+>>> PHASE 5: Graph resolution & path finding
+2026-03-01 16:50:47,952 [INFO] graph_solver.graph_resolver: Step 1: Simplifying graph...
+2026-03-01 16:50:47,957 [INFO] graph_solver.graph_resolver:   Removed 14 noise segments
+2026-03-01 16:50:47,958 [INFO] graph_solver.graph_resolver:   Removed 19 tip segments
+2026-03-01 16:50:47,958 [INFO] graph_solver.graph_resolver:   Simplified: 463 segments, 340 links
+2026-03-01 16:50:47,958 [INFO] graph_solver.graph_resolver: Step 2: Reference-guided scaffolding...
+2026-03-01 16:50:47,959 [INFO] graph_solver.graph_resolver:   Scaffolding chr1: 432 segments
+2026-03-01 16:50:47,963 [INFO] graph_solver.graph_resolver:     366 unplaced segments, inserting via graph links
+2026-03-01 16:50:47,964 [INFO] graph_solver.graph_resolver:     Result: 432 segments, 1,311,441 bp, LINEAR
+2026-03-01 16:50:47,964 [INFO] graph_solver.graph_resolver:   Scaffolding chr2: 111 segments
+2026-03-01 16:50:47,964 [INFO] graph_solver.graph_resolver:     94 unplaced segments, inserting via graph links
+2026-03-01 16:50:47,965 [INFO] graph_solver.graph_resolver:     Result: 111 segments, 385,024 bp, LINEAR
+2026-03-01 16:50:47,965 [INFO] graph_solver.graph_resolver:   Scaffolding chr3: 32 segments
+2026-03-01 16:50:47,965 [INFO] graph_solver.graph_resolver:     27 unplaced segments, inserting via graph links
+2026-03-01 16:50:47,965 [INFO] graph_solver.graph_resolver:     Result: 32 segments, 77,581 bp, LINEAR
+2026-03-01 16:50:47,965 [INFO] graph_solver.graph_resolver: Step 3: Validating paths...
+2026-03-01 16:50:47,965 [INFO] graph_solver.graph_resolver:   chr1: LINEAR (chromosome), 432 segments, 1,311,441 bp
+2026-03-01 16:50:47,965 [INFO] graph_solver.graph_resolver:   chr2: LINEAR (chromosome), 111 segments, 385,024 bp
+2026-03-01 16:50:47,965 [INFO] graph_solver.graph_resolver:   chr3: LINEAR (chromosome), 32 segments, 77,581 bp
+2026-03-01 16:50:47,965 [INFO] __main__: 
+>>> PHASE 6: Exporting results
+2026-03-01 16:50:47,974 [INFO] graph_solver.gfa_parser: Wrote GFA to results/chromosome_gfa/chr1_chromosome.gfa
+2026-03-01 16:50:47,977 [INFO] graph_solver.gfa_parser: Wrote GFA to results/chromosome_gfa/chr2_chromosome.gfa
+2026-03-01 16:50:47,978 [INFO] graph_solver.gfa_parser: Wrote GFA to results/chromosome_gfa/chr3_chromosome.gfa
+2026-03-01 16:50:47,978 [INFO] __main__:   GFA: results/chromosome_gfa/chr1_chromosome.gfa
+2026-03-01 16:50:47,978 [INFO] __main__:   GFA: results/chromosome_gfa/chr2_chromosome.gfa
+2026-03-01 16:50:47,978 [INFO] __main__:   GFA: results/chromosome_gfa/chr3_chromosome.gfa
+2026-03-01 16:50:47,992 [INFO] __main__:   FASTA: results/chromosome_fasta/chr1_chromosome.fasta
+2026-03-01 16:50:47,992 [INFO] __main__:   FASTA: results/chromosome_fasta/chr2_chromosome.fasta
+2026-03-01 16:50:47,992 [INFO] __main__:   FASTA: results/chromosome_fasta/chr3_chromosome.fasta
+2026-03-01 16:50:47,993 [INFO] __main__:   Report: results/assembly_report.txt
+2026-03-01 16:50:47,994 [INFO] __main__:   Stats: results/stats.json
+2026-03-01 16:50:47,994 [INFO] __main__: 
+============================================================
+2026-03-01 16:50:47,994 [INFO] __main__: RESOLUTION SUMMARY
+2026-03-01 16:50:47,994 [INFO] __main__: ============================================================
+2026-03-01 16:50:47,994 [INFO] __main__:   chr1 (chromosome): ○ LINEAR, 432 segments, 1,311,441 bp
+2026-03-01 16:50:47,994 [INFO] __main__:   chr2 (chromosome): ○ LINEAR, 111 segments, 385,024 bp
+2026-03-01 16:50:47,994 [INFO] __main__:   chr3 (chromosome): ○ LINEAR, 32 segments, 77,581 bp
+2026-03-01 16:50:47,994 [INFO] __main__: 
+  Shared contigs: 89
+2026-03-01 16:50:47,994 [INFO] __main__:   Total time: 37.5s
+2026-03-01 16:50:47,994 [INFO] __main__: ============================================================
