@@ -1,4 +1,8 @@
 .venv/
 repo/
 scripts/__pycache__/
+data/interim/
+data/raw_fastq/
+
+
 
