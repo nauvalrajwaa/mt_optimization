@@ -1,0 +1,98 @@
+2026-03-06 12:57:42,007 [INFO] __main__: ============================================================
+2026-03-06 12:57:42,007 [INFO] __main__: MT-Opt: Mitochondrial Genome Graph Resolution
+2026-03-06 12:57:42,007 [INFO] __main__: ============================================================
+2026-03-06 12:57:42,007 [INFO] __main__: Input GFA: data/raw_gfa/FLYE_mt_raw_L5000_id0.90_L3000_id0.98.gfa
+2026-03-06 12:57:42,007 [INFO] __main__: References: ['data/external/ref/cm/MW854329.1.fasta']
+2026-03-06 12:57:42,007 [INFO] __main__: Chromosomes: ['chr1']
+2026-03-06 12:57:42,007 [INFO] __main__: 
+>>> PHASE 1: Parsing GFA assembly graph
+2026-03-06 12:57:42,012 [INFO] gfa_parser: Parsed GFA: 30 segments, 22 links, total length 2,863,239 bp
+2026-03-06 12:57:42,012 [INFO] __main__: 
+>>> PHASE 2: Reference alignment & overlap detection
+2026-03-06 12:57:42,016 [INFO] overlap_detection: Aligning segments to chr1 (data/external/ref/cm/MW854329.1.fasta)
+2026-03-06 12:57:46,097 [INFO] overlap_detection: Aligned 17 segments with 423 total hits
+2026-03-06 12:57:51,402 [INFO] overlap_detection: Detected 4 overlap junctions
+2026-03-06 12:57:51,402 [INFO] overlap_detection: Detected 0 recombination junctions
+2026-03-06 12:57:51,402 [INFO] __main__:   17 segments confirmed by BLAST alignment
+2026-03-06 12:57:51,402 [INFO] __main__: 
+>>> PHASE 3: Depth & coverage analysis
+2026-03-06 12:57:51,402 [INFO] depth_analysis: Median depth: 161.5
+2026-03-06 12:57:51,402 [DEBUG] depth_analysis: Segment edge_7: depth ratio 3.47 is ambiguous (nearest int=3)
+2026-03-06 12:57:51,402 [DEBUG] depth_analysis: Segment edge_11: depth ratio 25.47 is ambiguous (nearest int=25)
+2026-03-06 12:57:51,402 [DEBUG] depth_analysis: Segment edge_12: depth ratio 18.56 is ambiguous (nearest int=19)
+2026-03-06 12:57:51,402 [DEBUG] depth_analysis: Segment edge_13: depth ratio 2.46 is ambiguous (nearest int=2)
+2026-03-06 12:57:51,402 [DEBUG] depth_analysis: Segment edge_14: depth ratio 4.45 is ambiguous (nearest int=4)
+2026-03-06 12:57:51,402 [DEBUG] depth_analysis: Segment edge_25: depth ratio 0.49 is ambiguous (nearest int=0)
+2026-03-06 12:57:51,403 [INFO] depth_analysis: Copy number distribution: CN=1: 24, CN=2: 1, CN=3: 1, CN=4: 1, CN=6: 1, CN=19: 1, CN=25: 1
+2026-03-06 12:57:51,403 [DEBUG] depth_analysis: Noise (depth): edge_6 ratio=0.06
+2026-03-06 12:57:51,403 [DEBUG] depth_analysis: Noise (depth): edge_11 ratio=25.47
+2026-03-06 12:57:51,403 [DEBUG] depth_analysis: Noise (depth): edge_12 ratio=18.56
+2026-03-06 12:57:51,403 [DEBUG] depth_analysis: Noise (depth): edge_17 ratio=0.14
+2026-03-06 12:57:51,403 [DEBUG] depth_analysis: Noise (depth): edge_18 ratio=0.08
+2026-03-06 12:57:51,403 [DEBUG] depth_analysis: Noise (depth): edge_29 ratio=0.02
+2026-03-06 12:57:51,403 [INFO] depth_analysis: Identified 6 noise segments out of 30 (17 protected by BLAST)
+2026-03-06 12:57:51,403 [INFO] __main__:   Depth stats: {'count': 30, 'median': 161.5, 'mean': 407.9, 'stdev': 896.5383754311299, 'min': 3.0, 'max': 4113.0, 'q25': 20.0, 'q75': 202.0}
+2026-03-06 12:57:51,403 [INFO] __main__: 
+>>> PHASE 4: Chromosome assignment
+2026-03-06 12:57:51,403 [DEBUG] chromosome_assignment: Assigning edge_1 (253,517 bp): coverage=19.8%, aligned=50094bp -> ['chr1']
+2026-03-06 12:57:51,403 [DEBUG] chromosome_assignment: Assigning edge_2 (223,145 bp): coverage=57.8%, aligned=128944bp -> ['chr1']
+2026-03-06 12:57:51,403 [DEBUG] chromosome_assignment: Skipping edge_3: low BLAST coverage (1.0%, 475bp)
+2026-03-06 12:57:51,403 [DEBUG] chromosome_assignment: Assigning edge_4 (679,047 bp): coverage=16.8%, aligned=114107bp -> ['chr1']
+2026-03-06 12:57:51,403 [DEBUG] chromosome_assignment: Skipping edge_5: BLAST coverage too low (4.2%, 10574bp aligned out of 249,128bp segment)
+2026-03-06 12:57:51,403 [DEBUG] chromosome_assignment: Assigning edge_7 (69,931 bp): coverage=29.5%, aligned=20643bp -> ['chr1']
+2026-03-06 12:57:51,403 [DEBUG] chromosome_assignment: Skipping edge_10: BLAST coverage too low (3.5%, 6077bp aligned out of 173,450bp segment)
+2026-03-06 12:57:51,403 [DEBUG] chromosome_assignment: Assigning edge_15 (638 bp): coverage=103.1%, aligned=658bp -> ['chr1']
+2026-03-06 12:57:51,403 [DEBUG] chromosome_assignment: Assigning edge_16 (615 bp): coverage=103.3%, aligned=635bp -> ['chr1']
+2026-03-06 12:57:51,403 [DEBUG] chromosome_assignment: Skipping edge_20: BLAST coverage too low (4.6%, 16850bp aligned out of 363,743bp segment)
+2026-03-06 12:57:51,403 [DEBUG] chromosome_assignment: Assigning edge_22 (237,825 bp): coverage=10.9%, aligned=25912bp -> ['chr1']
+2026-03-06 12:57:51,403 [DEBUG] chromosome_assignment: Assigning edge_23 (10,405 bp): coverage=11.8%, aligned=1230bp -> ['chr1']
+2026-03-06 12:57:51,403 [DEBUG] chromosome_assignment: Assigning edge_24 (102,751 bp): coverage=7.4%, aligned=7603bp -> ['chr1']
+2026-03-06 12:57:51,403 [DEBUG] chromosome_assignment: Skipping edge_26: BLAST coverage too low (4.7%, 6965bp aligned out of 149,089bp segment)
+2026-03-06 12:57:51,403 [DEBUG] chromosome_assignment: Skipping edge_27: BLAST coverage too low (3.4%, 2342bp aligned out of 68,665bp segment)
+2026-03-06 12:57:51,403 [DEBUG] chromosome_assignment: Assigning edge_28 (40,122 bp): coverage=5.8%, aligned=2327bp -> ['chr1']
+2026-03-06 12:57:51,403 [DEBUG] chromosome_assignment: Assigning edge_30 (88,234 bp): coverage=75.8%, aligned=66925bp -> ['chr1']
+2026-03-06 12:57:51,403 [INFO] chromosome_assignment: Phase 1 (BLAST): Assigned 11 segments
+2026-03-06 12:57:51,403 [INFO] depth_analysis: Identified 4 potentially shared contigs (copy number > 1)
+2026-03-06 12:57:51,403 [INFO] chromosome_assignment: Phase 2 (Shared): Identified 1 shared contigs
+2026-03-06 12:57:51,403 [INFO] chromosome_assignment: Phase 3 (Graph): Propagated 9 assignments in 3 iterations
+2026-03-06 12:57:51,403 [INFO] chromosome_assignment: Phase 4 (Remaining): Assigned 0 segments
+2026-03-06 12:57:51,403 [INFO] chromosome_assignment: Assigned 21/30 segments to chromosomes
+2026-03-06 12:57:51,404 [INFO] __main__: === Chromosome Assignment Summary ===
+  chr1: 21 segments, 2,747,284 bp, 2 shared
+
+  Total shared contigs: 2
+  Unassigned: 9
+
+  Assignment methods:
+    blast: 11
+    depth+graph: 1
+    graph: 9
+2026-03-06 12:57:51,404 [INFO] __main__: 
+>>> PHASE 5: Graph resolution & path finding
+2026-03-06 12:57:51,404 [INFO] graph_resolver: Step 1: Simplifying graph...
+2026-03-06 12:57:51,404 [INFO] graph_resolver:   Removed 6 noise segments
+2026-03-06 12:57:51,404 [INFO] graph_resolver:   Removed 0 tip segments
+2026-03-06 12:57:51,404 [INFO] graph_resolver:   Simplified: 24 segments, 16 links
+2026-03-06 12:57:51,404 [INFO] graph_resolver: Step 2: Reference-guided scaffolding...
+2026-03-06 12:57:51,404 [INFO] graph_resolver:   Scaffolding chr1: 19 segments
+2026-03-06 12:57:51,405 [INFO] graph_resolver:     Reference span for chr1: 357,725 bp, max allowed: 715,450 bp
+2026-03-06 12:57:51,405 [INFO] graph_resolver:     Skipping 12 unplaced segments: scaffold already 1,826,706 bp (exceeds ref span 357,725 bp)
+2026-03-06 12:57:51,405 [INFO] graph_resolver:     Result: 7 segments, 1,826,706 bp, LINEAR
+2026-03-06 12:57:51,405 [INFO] graph_resolver: Step 3: Validating paths...
+2026-03-06 12:57:51,405 [INFO] graph_resolver:   chr1: LINEAR (chromosome), 7 segments, 1,826,706 bp
+2026-03-06 12:57:51,405 [INFO] __main__: 
+>>> PHASE 6: Exporting results
+2026-03-06 12:57:51,407 [INFO] gfa_parser: Wrote GFA to results/cm_c2/chromosome_gfa/chr1_chromosome.gfa
+2026-03-06 12:57:51,407 [INFO] __main__:   GFA: results/cm_c2/chromosome_gfa/chr1_chromosome.gfa
+2026-03-06 12:57:51,419 [INFO] __main__:   FASTA: results/cm_c2/chromosome_fasta/chr1_chromosome.fasta
+2026-03-06 12:57:51,420 [INFO] __main__:   Report: results/cm_c2/assembly_report.txt
+2026-03-06 12:57:51,420 [INFO] __main__:   Stats: results/cm_c2/stats.json
+2026-03-06 12:57:51,420 [INFO] __main__: 
+============================================================
+2026-03-06 12:57:51,420 [INFO] __main__: RESOLUTION SUMMARY
+2026-03-06 12:57:51,420 [INFO] __main__: ============================================================
+2026-03-06 12:57:51,420 [INFO] __main__:   chr1 (chromosome): ○ LINEAR, 7 segments, 1,826,706 bp
+2026-03-06 12:57:51,420 [INFO] __main__: 
+  Shared contigs: 2
+2026-03-06 12:57:51,420 [INFO] __main__:   Total time: 9.4s
+2026-03-06 12:57:51,420 [INFO] __main__: ============================================================

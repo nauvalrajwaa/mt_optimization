@@ -1,0 +1,71 @@
+======================================================================
+MT-Opt: Mitochondrial Genome Graph Resolution Report
+======================================================================
+
+INPUT STATISTICS
+----------------------------------------
+  Total segments:      30
+  Total links:         22
+  Total length:        2,863,239 bp
+
+DEPTH ANALYSIS
+----------------------------------------
+  count             : 30
+  median            : 161.50
+  mean              : 407.90
+  stdev             : 896.54
+  min               : 3.00
+  max               : 4113.00
+  q25               : 20.00
+  q75               : 202.00
+
+  Noise segments:      6
+  Median depth:        161.5
+
+COPY NUMBER DISTRIBUTION
+----------------------------------------
+  CN=1: 24 segments
+  CN=2: 1 segments
+  CN=3: 1 segments
+  CN=4: 1 segments
+  CN=6: 1 segments
+  CN=19: 1 segments
+  CN=25: 1 segments
+
+CHROMOSOME ASSIGNMENTS
+----------------------------------------
+=== Chromosome Assignment Summary ===
+  chr1: 21 segments, 2,747,284 bp, 2 shared
+
+  Total shared contigs: 2
+  Unassigned: 9
+
+  Assignment methods:
+    blast: 11
+    depth+graph: 1
+    graph: 9
+
+OVERLAP & JUNCTION DETECTION
+----------------------------------------
+  Total alignments:    423
+  Aligned segments:    17
+  Junctions detected:  4
+
+RESOLVED PATHS
+----------------------------------------
+  chr1 (chromosome):
+    Status:    LINEAR
+    Segments:  7
+    Length:    1,826,706 bp
+    Path:      edge_1(-) -> edge_4(-) -> edge_26(-) -> edge_30(+) -> edge_20(+) -> edge_7(-) -> edge_2(-)
+
+SHARED CONTIGS (Recombination Regions)
+----------------------------------------
+  edge_11: 511 bp, depth=4113.0, chromosomes=[chr1]
+  edge_12: 514 bp, depth=2997.0, chromosomes=[chr1]
+
+PERFORMANCE
+----------------------------------------
+  Total time:          9.4 seconds
+
+======================================================================

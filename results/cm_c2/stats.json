@@ -1,0 +1,33 @@
+{
+  "input": {
+    "segments": 30,
+    "links": 22,
+    "total_length": 2863239
+  },
+  "depth": {
+    "count": 30,
+    "median": 161.5,
+    "mean": 407.9,
+    "stdev": 896.5383754311299,
+    "min": 3.0,
+    "max": 4113.0,
+    "q25": 20.0,
+    "q75": 202.0
+  },
+  "chromosomes": {
+    "chr1": {
+      "segments": 21,
+      "total_length": 2747284,
+      "shared_count": 2
+    }
+  },
+  "paths": [
+    {
+      "chromosome": "chr1",
+      "type": "chromosome",
+      "is_circular": false,
+      "segments": 7,
+      "total_length": 1826706
+    }
+  ]
+}

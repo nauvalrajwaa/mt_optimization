@@ -36,11 +36,11 @@ from typing import List
 # Add parent directory to path for imports
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from graph_solver.gfa_parser import parse_gfa, write_gfa
-from graph_solver.depth_analysis import DepthAnalyzer
-from graph_solver.overlap_detection import OverlapDetector
-from graph_solver.chromosome_assignment import ChromosomeAssigner
-from graph_solver.graph_resolver import GraphResolver
+from gfa_parser import parse_gfa, write_gfa
+from depth_analysis import DepthAnalyzer
+from overlap_detection import OverlapDetector
+from chromosome_assignment import ChromosomeAssigner
+from graph_resolver import GraphResolver
 
 
 def setup_logging(output_dir: str, verbose: bool = False):

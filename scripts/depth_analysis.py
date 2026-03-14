@@ -14,7 +14,7 @@ import statistics
 from collections import Counter
 from typing import Dict, List, Optional, Set, Tuple
 
-from .gfa_parser import AssemblyGraph, Segment
+from gfa_parser import AssemblyGraph, Segment
 
 logger = logging.getLogger(__name__)
 

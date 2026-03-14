@@ -16,9 +16,9 @@ from collections import defaultdict, Counter
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Set, Tuple
 
-from .gfa_parser import AssemblyGraph, Segment
-from .depth_analysis import DepthAnalyzer
-from .overlap_detection import AlignmentHit, OverlapDetector
+from gfa_parser import AssemblyGraph, Segment
+from depth_analysis import DepthAnalyzer
+from overlap_detection import AlignmentHit, OverlapDetector
 
 logger = logging.getLogger(__name__)
 
@@ -151,17 +151,57 @@ class ChromosomeAssigner:
             best_total = chrom_total_len[best_chrom]
             blast_coverage = best_total / seg.length
 
-            # Check if contig maps significantly to multiple chromosomes
-            # Use an inclusive threshold: if a contig aligns at all to a
-            # chromosome with a meaningful length, include it there too.
-            # This is critical for smaller chromosomes (e.g., chr3) that
-            # share sequences with larger chromosomes.
+            # Skip if the best alignment covers < 20% of the segment
+            # and the alignment is short (< 500bp). This prevents a
+            # 679kb contig from being assigned based on a 200bp hit.
+            if blast_coverage < 0.20 and best_total < 500:
+                logger.debug(
+                    f"Skipping {seg_name}: low BLAST coverage "
+                    f"({blast_coverage:.1%}, {best_total}bp)"
+                )
+                continue
+
+            # Check if contig maps significantly to multiple chromosomes.
+            # Require meaningful coverage of the segment to avoid pulling
+            # in large contigs based on a small partial hit.
             multi_chroms = []
             for chrom, total_len in chrom_total_len.items():
                 coverage = total_len / seg.length
-                # Include if at least 10% coverage OR alignment >= 200bp
-                if coverage >= 0.10 or total_len >= 200:
+                # Require at least 20% query coverage AND alignment >= 500bp
+                # to consider a segment as belonging to this chromosome
+                if coverage >= 0.20 and total_len >= 500:
                     multi_chroms.append(chrom)
+
+            # If no chromosome has meaningful coverage, only assign if the
+            # alignment covers a significant portion of EITHER the segment
+            # or the best hit is a substantial absolute length (>= 1000bp).
+            # This prevents pulling in 250kb+ contigs from a 500bp match.
+            if not multi_chroms:
+                if blast_coverage < 0.20 and best_total < 1000:
+                    logger.debug(
+                        f"Skipping {seg_name}: insufficient BLAST coverage "
+                        f"({blast_coverage:.1%}, {best_total}bp aligned "
+                        f"out of {seg.length}bp segment)"
+                    )
+                    continue
+                # For segments where alignment is >= 1000bp but coverage is
+                # low (<20%), only include if alignment covers >= 5% of the
+                # segment. A 7kb hit on a 679kb contig (1%) is too weak.
+                if blast_coverage < 0.05:
+                    logger.debug(
+                        f"Skipping {seg_name}: BLAST coverage too low "
+                        f"({blast_coverage:.1%}, {best_total}bp aligned "
+                        f"out of {seg.length:,}bp segment)"
+                    )
+                    continue
+                # Low coverage but substantial alignment — assign tentatively
+                multi_chroms = [best_chrom]
+
+            logger.debug(
+                f"Assigning {seg_name} ({seg.length:,} bp): "
+                f"coverage={blast_coverage:.1%}, "
+                f"aligned={best_total}bp -> {multi_chroms}"
+            )
 
             if len(multi_chroms) > 1:
                 # This is likely a shared contig

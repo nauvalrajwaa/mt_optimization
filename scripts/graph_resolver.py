@@ -19,10 +19,10 @@ from collections import defaultdict, Counter
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Set, Tuple
 
-from .gfa_parser import AssemblyGraph, Segment, Link, reverse_complement, write_gfa
-from .depth_analysis import DepthAnalyzer
-from .chromosome_assignment import ChromosomeAssigner, ChromosomeAssignment
-from .overlap_detection import OverlapDetector, AlignmentHit
+from gfa_parser import AssemblyGraph, Segment, Link, reverse_complement, write_gfa
+from depth_analysis import DepthAnalyzer
+from chromosome_assignment import ChromosomeAssigner, ChromosomeAssignment
+from overlap_detection import OverlapDetector, AlignmentHit
 
 logger = logging.getLogger(__name__)
 
@@ -271,13 +271,39 @@ class GraphResolver:
         if not scaffold:
             return self._fallback_concat(chrom_name, seg_names)
 
-        # Step 4: Add segments without BLAST placements using graph links
+        # Step 3b: Estimate reference size from BLAST coverage and filter
+        # The scaffold should not vastly exceed the reference span
+        ref_span = max(p.ref_end for p in scaffold) - min(p.ref_start for p in scaffold)
+        max_allowed_length = ref_span * 2.0  # Allow up to 2x reference span
+        logger.info(
+            f"    Reference span for {chrom_name}: {ref_span:,} bp, "
+            f"max allowed: {max_allowed_length:,.0f} bp"
+        )
+
+        # Step 4: Only insert unplaced segments if they fit within budget
         placed_names = {p.segment_name for p in scaffold}
+        source = self.simplified_graph or self.graph
+        scaffold_len = sum(
+            source.segments[p.segment_name].length
+            for p in scaffold
+            if p.segment_name in source.segments
+        )
+
         unplaced = seg_names - placed_names
-        if unplaced:
-            logger.info(f"    {len(unplaced)} unplaced segments, inserting via graph links")
+        if unplaced and scaffold_len < max_allowed_length:
+            budget = max_allowed_length - scaffold_len
+            logger.info(
+                f"    {len(unplaced)} unplaced segments, "
+                f"budget {budget:,.0f} bp remaining"
+            )
             scaffold = self._insert_unplaced_segments(
-                scaffold, unplaced, chrom_name
+                scaffold, unplaced, chrom_name, length_budget=budget
+            )
+        elif unplaced:
+            logger.info(
+                f"    Skipping {len(unplaced)} unplaced segments: "
+                f"scaffold already {scaffold_len:,} bp "
+                f"(exceeds ref span {ref_span:,} bp)"
             )
 
         # Step 5: Build path from scaffold
@@ -467,15 +493,19 @@ class GraphResolver:
         scaffold: List[ContigPlacement],
         unplaced: Set[str],
         chrom_name: str,
+        length_budget: float = float('inf'),
     ) -> List[ContigPlacement]:
         """
         Try to insert segments without BLAST placements into the
-        scaffold using assembly graph links.
+        scaffold using assembly graph links, respecting a length budget.
 
         For each unplaced segment, check if it links to placed segments
-        and insert it between them.
+        and insert it between them. Only insert if it fits within the
+        length budget to prevent the scaffold from exceeding the expected
+        reference size.
         """
         source = self.simplified_graph or self.graph
+        remaining_budget = length_budget
 
         # Build a map of placed segment positions
         placed_positions = {
@@ -490,7 +520,16 @@ class GraphResolver:
 
             seg = source.segments[seg_name]
 
-            # Find graph neighbors that are already placed
+            # Skip if this segment would exceed the length budget
+            if seg.length > remaining_budget:
+                logger.debug(
+                    f"    Skipping unplaced {seg_name} ({seg.length:,} bp): "
+                    f"exceeds budget ({remaining_budget:,.0f} bp)"
+                )
+                continue
+
+            # Only insert segments that have graph links to placed segments
+            # (don't blindly append unconnected segments)
             neighbors_placed = []
             for orient in ['+', '-']:
                 for neighbor, n_orient in source.neighbors(seg_name, orient):
@@ -500,20 +539,12 @@ class GraphResolver:
                         )
 
             if not neighbors_placed:
-                # No placed neighbors - append at end
-                if scaffold:
-                    last = scaffold[-1]
-                    insertions.append((len(scaffold) - 1, ContigPlacement(
-                        segment_name=seg_name,
-                        ref_start=last.ref_end,
-                        ref_end=last.ref_end + seg.length,
-                        query_start=0,
-                        query_end=seg.length,
-                        orientation='+',
-                        identity=0.0,
-                        alignment_len=0,
-                        depth=seg.depth,
-                    )))
+                # No placed neighbors - skip entirely instead of appending
+                logger.debug(
+                    f"    Skipping unplaced {seg_name}: "
+                    f"no graph links to placed segments"
+                )
+                continue
             else:
                 # Insert after the most relevant placed neighbor
                 best_pos = max(neighbors_placed, key=lambda x: x[0])
@@ -531,7 +562,7 @@ class GraphResolver:
                     alignment_len=0,
                     depth=seg.depth,
                 )))
-
+                remaining_budget -= seg.length
         # Apply insertions in reverse order to maintain indices
         insertions.sort(key=lambda x: x[0], reverse=True)
         for idx, placement in insertions:

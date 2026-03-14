@@ -229,6 +229,7 @@ def _parse_segment_line(parts: List[str], line_num: int) -> Optional[Segment]:
     # Parse optional tags
     length = len(sequence)
     read_count = 0.0
+    explicit_depth = None
 
     for tag in parts[3:]:
         if tag.startswith('LN:i:'):
@@ -238,8 +239,22 @@ def _parse_segment_line(parts: List[str], line_num: int) -> Optional[Segment]:
                 read_count = float(tag[5:])
             except ValueError:
                 read_count = 0.0
+        elif tag.startswith('dp:i:') or tag.startswith('dp:f:'):
+            try:
+                explicit_depth = float(tag[5:])
+            except ValueError:
+                pass
+        elif tag.startswith('DP:i:') or tag.startswith('DP:f:'):
+            try:
+                explicit_depth = float(tag[5:])
+            except ValueError:
+                pass
 
-    depth = read_count / length if length > 0 else 0.0
+    # Prefer explicit depth tag; fall back to read_count / length
+    if explicit_depth is not None:
+        depth = explicit_depth
+    else:
+        depth = read_count / length if length > 0 else 0.0
 
     return Segment(
         name=name,

@@ -22,7 +22,7 @@ from typing import Dict, List, Optional, Set, Tuple
 from Bio import SeqIO
 from Bio.Seq import Seq
 
-from .gfa_parser import AssemblyGraph, Segment, reverse_complement
+from gfa_parser import AssemblyGraph, Segment, reverse_complement
 
 logger = logging.getLogger(__name__)
 
